@@ -2,6 +2,7 @@ package parsers
 
 import (
 	"strconv"
+	"strings"
 
 	"github.com/ingridhq/zebrash/internal/elements"
 	"github.com/ingridhq/zebrash/internal/printers"
@@ -21,7 +22,7 @@ func NewBarcodeQrParser() *CommandParser {
 			parts := splitCommand(command, code, 0)
 
 			if len(parts) > 2 {
-				if v, err := strconv.Atoi(parts[2]); err == nil {
+				if v, err := strconv.Atoi(strings.Trim(parts[2], " ")); err == nil {
 					barcode.Magnification = min(max(v, 1), 100)
 				}
 			}
