@@ -39,8 +39,10 @@ func NewBarcodeQrDrawer() *ElementDrawer {
 			if !pos.CalculateFromBottom {
 				pos.Y += barcode.Height
 			} else {
-				// TODO: figure out the proper formula for ftOffset; it seems to depend on the QR code version.
-				ftOffset := barcode.Magnification * 7
+				// The symbol height is padded up to a multiple of 8 modules below it:
+				// 3 modules for odd QR code versions, 7 for even ones (matches Labelary).
+				modules := img.Bounds().Dy()
+				ftOffset := barcode.Magnification * ((8 - modules%8) % 8)
 				pos.Y = max(pos.Y-scaledImg.Bounds().Dy(), 0) - ftOffset
 			}
 

@@ -326,6 +326,11 @@ func TestDrawLabelAsPng(t *testing.T) {
 			dstPath: "qr_code_ft_manual.png",
 		},
 		{
+			name:    "QR code with field typeset, odd and even versions",
+			srcPath: "qr_code_ft_versions.zpl",
+			dstPath: "qr_code_ft_versions.png",
+		},
+		{
 			name:    "EAN-13 barcode test",
 			srcPath: "ean13.zpl",
 			dstPath: "ean13.png",
