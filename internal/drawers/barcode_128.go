@@ -78,6 +78,8 @@ func NewBarcode128Drawer() *ElementDrawer {
 	}
 }
 
+const lineTextGapBelow = 6
+
 func applyLineTextToCtx(gCtx *gg.Context, content string, pos elements.LabelPosition, lineAbove bool, barWidth, width, height float64) {
 	gCtx.SetColor(color.Black)
 	fontSize := max(barWidth, 1) * 10
@@ -88,7 +90,9 @@ func applyLineTextToCtx(gCtx *gg.Context, content string, pos elements.LabelPosi
 	x := float64(pos.X) + float64(width)/2
 	y := float64(pos.Y) - fontSize/2
 	if !lineAbove {
-		y = float64(pos.Y) + height + fontSize
+		// Printers keep a fixed gap between the bars and the top of the digits, whatever the module width.
+		bounds, _, _ := face.GlyphBounds('0')
+		y = float64(pos.Y) + height + lineTextGapBelow + float64(-bounds.Min.Y)/64
 	}
 
 	gCtx.DrawStringAnchored(content, x, y, 0.5, 0)
